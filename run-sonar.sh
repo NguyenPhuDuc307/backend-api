@@ -4,9 +4,9 @@
 dotnet test --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
 # Begin SonarQube analysis with OpenCover format
-dotnet sonarscanner begin /k:"kozy" \
+dotnet sonarscanner begin /k:"kozy-api" \
     /d:sonar.host.url="http://localhost:9000" \
-    /d:sonar.token="sqp_570d163600cfca5b0f864b28ce7422ee2aafb17b" \
+    /d:sonar.token="sqp_c7fd42b17716ff30ad1b0901913a671a8b2e12e5" \
     /d:sonar.scanner.scanAll=false \
     /d:sonar.cs.opencover.reportsPaths="TestResults/**/coverage.opencover.xml" \
     /d:sonar.exclusions="**/bin/**,**/obj/**,**/wwwroot/**,**/Migrations/**,**/Program.cs" \
@@ -16,4 +16,4 @@ dotnet sonarscanner begin /k:"kozy" \
 dotnet build --no-restore
 
 # End SonarQube analysis
-dotnet sonarscanner end /d:sonar.token="sqp_570d163600cfca5b0f864b28ce7422ee2aafb17b"
+dotnet sonarscanner end /d:sonar.token="sqp_c7fd42b17716ff30ad1b0901913a671a8b2e12e5"
