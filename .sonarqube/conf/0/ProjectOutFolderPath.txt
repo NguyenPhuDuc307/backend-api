@@ -1,0 +1,1 @@
+/Users/ducnp/CRMS/dotnet/backend-api/.sonarqube/out/0
