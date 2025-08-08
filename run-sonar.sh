@@ -1,5 +1,10 @@
 #!/bin/bash
 
+# Remove TestResults directory if it exists
+if [ -d "./TestResults" ]; then
+    rm -rf ./TestResults
+fi
+
 # Run tests with OpenCover format for SonarQube compatibility
 dotnet test --collect:"XPlat Code Coverage" --results-directory ./TestResults
 
