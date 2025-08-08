@@ -5,3 +5,6 @@ CoverageReport/
 # Coverage files
 *.coverage
 *.coveragexml
+
+# SonarQube files
+.sonarqube/
