@@ -35,7 +35,7 @@ namespace kozy_api.Data.Migrations
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     Title = table.Column<string>(type: "text", nullable: true),
                     Genre = table.Column<string>(type: "text", nullable: true),
-                    PublicationYear = table.Column<int>(type: "integer", nullable: false),
+                    PublishedYear = table.Column<int>(type: "integer", nullable: false),
                     Synopsis = table.Column<string>(type: "text", nullable: true),
                     AuthorId = table.Column<int>(type: "integer", nullable: false)
                 },

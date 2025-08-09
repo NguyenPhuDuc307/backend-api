@@ -257,7 +257,7 @@ namespace kozy_api.Data.Migrations
                     b.Property<string>("Genre")
                         .HasColumnType("text");
 
-                    b.Property<int>("PublicationYear")
+                    b.Property<int>("PublishedYear")
                         .HasColumnType("integer");
 
                     b.Property<string>("Synopsis")

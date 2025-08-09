@@ -49,6 +49,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
+  "id": {{authorId}},
   "name": "Updated Author",
   "birthYear": 1985,
   "nationality": "British",
@@ -88,6 +89,7 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
+  "id": {{bookId}},
   "title": "Updated Book",
   "authorId": {{authorId}},
   "publishedYear": 2021,
