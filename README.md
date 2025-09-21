@@ -46,18 +46,18 @@ dotnet new webapi-jwt -n MyApiProject \
 
 ### Template Parameters
 
-| Parameter | Description | Default Value | Type |
-|-----------|-------------|---------------|------|
-| `ProjectName` | The name for the project | `WebApiJWT` | string |
-| `Namespace` | The namespace for the project | `WebApiJWT` | string |
-| `DatabaseName` | The name of the database | `webapi-jwt-db` | string |
-| `JwtKey` | JWT secret key (minimum 256 bits) | `YourSuperSecretKeyThatShouldBeAtLeast256BitsLong!` | string |
-| `JwtIssuer` | JWT issuer | `YourIssuer` | string |
-| `JwtAudience` | JWT audience | `YourAudience` | string |
-| `UsePostgreSQL` | Use PostgreSQL as database provider | `true` | bool |
-| `UseSqlServer` | Use SQL Server as database provider | `false` | bool |
-| `IncludeTests` | Include unit test project | `true` | bool |
-| `IncludeDocker` | Include Docker support | `true` | bool |
+| Parameter       | Description                         | Default Value                                       | Type   |
+| --------------- | ----------------------------------- | --------------------------------------------------- | ------ |
+| `ProjectName`   | The name for the project            | `WebApiJWT`                                         | string |
+| `Namespace`     | The namespace for the project       | `WebApiJWT`                                         | string |
+| `DatabaseName`  | The name of the database            | `webapi-jwt-db`                                     | string |
+| `JwtKey`        | JWT secret key (minimum 256 bits)   | `YourSuperSecretKeyThatShouldBeAtLeast256BitsLong!` | string |
+| `JwtIssuer`     | JWT issuer                          | `YourIssuer`                                        | string |
+| `JwtAudience`   | JWT audience                        | `YourAudience`                                      | string |
+| `UsePostgreSQL` | Use PostgreSQL as database provider | `true`                                              | bool   |
+| `UseSqlServer`  | Use SQL Server as database provider | `false`                                             | bool   |
+| `IncludeTests`  | Include unit test project           | `true`                                              | bool   |
+| `IncludeDocker` | Include Docker support              | `true`                                              | bool   |
 
 ## Getting Started
 
