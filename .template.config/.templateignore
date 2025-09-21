@@ -1,0 +1,14 @@
+# This file contains IDE-specific configurations for the template
+# It should be excluded from the final template package
+
+# VS Code settings
+.vscode/
+
+# Visual Studio settings
+.vs/
+
+# Rider settings
+.idea/
+
+# Template specific ignores
+*.template.config/

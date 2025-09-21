@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "NguyenPhuDuc307",
+  "classifications": [
+    "Web",
+    "WebAPI",
+    "ASP.NET Core",
+    "API",
+    "JWT",
+    "Identity",
+    "PostgreSQL"
+  ],
+  "name": "ASP.NET Core Web API with JWT Authentication",
+  "identity": "AspNetCore.WebApi.JWT.Template",
+  "groupIdentity": "AspNetCore.WebApi.JWT",
+  "shortName": "webapi-jwt",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "kozy_api",
+  "preferNameDirectory": true,
+  "description": "A comprehensive ASP.NET Core Web API template with JWT authentication, Entity Framework Core, PostgreSQL support, and unit testing setup.",
+  "symbols": {
+    "ProjectName": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "WebApiJWT",
+      "replaces": "kozy-api",
+      "fileRename": "kozy-api",
+      "description": "The name for the project"
+    },
+    "Namespace": {
+      "type": "parameter", 
+      "datatype": "string",
+      "defaultValue": "WebApiJWT",
+      "replaces": "kozy_api",
+      "description": "The namespace for the project"
+    },
+    "DatabaseName": {
+      "type": "parameter",
+      "datatype": "string", 
+      "defaultValue": "webapi-jwt-db",
+      "replaces": "kozy-api",
+      "description": "The name of the database"
+    },
+    "JwtKey": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "YourSuperSecretKeyThatShouldBeAtLeast256BitsLong!",
+      "replaces": "YourSuperSecretKeyThatShouldBeAtLeast256BitsLong!",
+      "description": "JWT secret key (minimum 256 bits)"
+    },
+    "JwtIssuer": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "YourIssuer",
+      "replaces": "YourIssuer", 
+      "description": "JWT issuer"
+    },
+    "JwtAudience": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "YourAudience",
+      "replaces": "YourAudience",
+      "description": "JWT audience"
+    },
+    "UsePostgreSQL": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Use PostgreSQL as database provider"
+    },
+    "UseSqlServer": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false", 
+      "description": "Use SQL Server as database provider"
+    },
+    "IncludeTests": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include unit test project"
+    },
+    "IncludeDocker": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Include Docker support"
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!IncludeTests)",
+          "exclude": [
+            "kozy-api.Tests/**/*"
+          ]
+        },
+        {
+          "condition": "(!IncludeDocker)",
+          "exclude": [
+            "**/Dockerfile",
+            "**/docker-compose.yml"
+          ]
+        },
+        {
+          "condition": "(!UsePostgreSQL)",
+          "exclude": [
+            "**/*PostgreSQL*"
+          ]
+        },
+        {
+          "condition": "(!UseSqlServer)",
+          "exclude": [
+            "**/*SqlServer*"
+          ]
+        }
+      ]
+    }
+  ],
+  "primaryOutputs": [
+    {
+      "path": "kozy-api/kozy-api.csproj"
+    },
+    {
+      "condition": "(IncludeTests)",
+      "path": "kozy-api.Tests/kozy-api.Tests.csproj"
+    }
+  ],
+  "postActions": [
+    {
+      "condition": "(IncludeTests)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    },
+    {
+      "condition": "(IncludeTests)",
+      "description": "Run tests to verify template",
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet test' to execute unit tests"
+        }
+      ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}

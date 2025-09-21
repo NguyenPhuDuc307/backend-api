@@ -7,9 +7,9 @@ rm -rf ./TestResults
 dotnet test --collect:"XPlat Code Coverage" --results-directory ./TestResults -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
 
 # Begin SonarQube analysis with OpenCover format
-dotnet sonarscanner begin /k:"kozy" \
+dotnet sonarscanner begin /k:"your_key" \
     /d:sonar.host.url="http://localhost:9000" \
-    /d:sonar.token="sqp_54ddd8b781728ca26208763e8525bf3e3565902e" \
+    /d:sonar.token="your_token" \
     /d:sonar.scanner.scanAll=false \
     /d:sonar.cs.opencover.reportsPaths="TestResults/**/coverage.opencover.xml" \
     /d:sonar.exclusions="**/bin/**,**/obj/**,**/wwwroot/**,**/Migrations/**,**/Program.cs,**/Dockerfile" \
@@ -19,4 +19,4 @@ dotnet sonarscanner begin /k:"kozy" \
 dotnet build --no-restore
 
 # End SonarQube analysis
-dotnet sonarscanner end /d:sonar.token="sqp_54ddd8b781728ca26208763e8525bf3e3565902e"
+dotnet sonarscanner end /d:sonar.token="your_token"

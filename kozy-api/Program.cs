@@ -56,7 +56,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 const string BearerScheme = "Bearer";
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Swagger pion Management", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Swagger kozy_api Management", Version = "v1" });
 
     c.AddSecurityDefinition(BearerScheme, new OpenApiSecurityScheme
     {
